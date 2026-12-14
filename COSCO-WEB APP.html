@@ -49,7 +49,7 @@
     body {
       margin: 0;
       padding: 0;
-      background-color: #061526;
+      background-color: #F8FAFC;
       font-family: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", Inter, sans-serif;
       overflow: hidden;
       height: 100vh;
@@ -67,19 +67,19 @@
       align-items: center;
       justify-content: center;
       position: relative;
-      background: radial-gradient(circle at center, #0e2c4d 0%, #05111f 100%);
+      background: #F8FAFC;
     }
 
     #slide-stage {
-      width: 100%;
-      height: 100%;
-      max-width: 177.78vh; /* 16:9 aspect ratio lock on ultra-wide */
-      max-height: 56.25vw; /* 16:9 aspect ratio lock on tall screens */
+      width: 100vw;
+      height: 100vh;
+      max-width: none;
+      max-height: none;
       background: #F8FAFC;
       position: relative;
       overflow: hidden;
-      box-shadow: 0 25px 70px rgba(0, 0, 0, 0.65);
-      border-radius: 6px;
+      box-shadow: none;
+      border-radius: 0;
     }
 
     @media (max-width: 1024px) {
@@ -130,19 +130,20 @@
     /* Floating Glass Control Bar */
     #control-bar {
       position: fixed;
-      bottom: 16px;
-      left: 50%;
-      transform: translateX(-50%);
+      bottom: 14px;
+      right: 18px;
+      left: auto;
+      transform: none;
       z-index: 50;
-      background: rgba(10, 37, 64, 0.88);
-      backdrop-filter: blur(12px);
-      border: 1px solid rgba(255, 255, 255, 0.15);
-      padding: 6px 14px;
+      background: rgba(10, 37, 64, 0.86);
+      backdrop-filter: blur(10px);
+      border: 1px solid rgba(255, 255, 255, 0.14);
+      padding: 3px 6px;
       border-radius: 9999px;
       display: flex;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.35);
+      gap: 3px;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.3);
       transition: opacity 0.3s ease, transform 0.3s ease;
     }
 
@@ -281,10 +282,10 @@
         <!-- Header -->
         <div class="px-10 pt-7 pb-3 flex items-center justify-between border-b border-slate-200/80 bg-white/70 shrink-0">
           <img
-            src="map_slide2.jpg"
-            alt="COSCO Background"
-            onerror="this.style.display='none';"
-            class="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
+          src="map_slide2.jpg"
+          alt="COSCO Background"
+          onerror="this.onerror=null;this.src='https://placehold.co/1280x720/EBF3FA/154B83?text=map_slide2.jpg';"
+          class="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
           />
         </div>
       </section>
@@ -296,10 +297,10 @@
         <!-- Header -->
         <div class="px-10 pt-7 pb-3 flex items-center justify-between border-b border-slate-200/80 bg-white/70 shrink-0">
           <img
-            src="slide3.jpg"
-            alt="COSCO Background"
-            onerror="this.style.display='none';"
-            class="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
+          src="slide3.jpg"
+          alt="COSCO Background"
+          onerror="this.onerror=null;this.src='https://placehold.co/1280x720/EBF3FA/154B83?text=slide3.jpg';"
+          class="absolute inset-0 w-full h-full object-cover object-center select-none pointer-events-none"
           />
         </div>
       </section>
@@ -596,31 +597,30 @@
        FLOATING PRESENTATION CONTROL BAR
   ====================================================================== -->
   <div id="control-bar">
-    <button onclick="prevSlide()" title="上一页 (Left Arrow)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition">
-      <i class="fa-solid fa-chevron-left text-xs"></i>
+    <button onclick="prevSlide()" title="上一页 (Left Arrow)" class="w-5 h-5 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition">
+      <i class="fa-solid fa-chevron-left text-[9px]"></i>
     </button>
 
-    <button onclick="toggleOverview()" title="幻灯片总览 (G键)" class="px-3 py-1 rounded-full bg-white/10 hover:bg-cosco-bright text-white text-xs font-bold flex items-center gap-2 transition">
-      <i class="fa-solid fa-grip"></i>
+    <button onclick="toggleOverview()" title="幻灯片总览 (G键)" class="px-1.5 py-0.5 rounded-full bg-white/10 hover:bg-cosco-bright text-white text-[10px] font-bold leading-none transition">
       <span id="slide-counter">1 / 14</span>
     </button>
 
-    <button onclick="nextSlide()" title="下一页 (Right Arrow / Space)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition">
-      <i class="fa-solid fa-chevron-right text-xs"></i>
+    <button onclick="nextSlide()" title="下一页 (Right Arrow / Space)" class="w-5 h-5 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition">
+      <i class="fa-solid fa-chevron-right text-[9px]"></i>
     </button>
 
-    <div class="h-4 w-[1px] bg-white/20 mx-0.5"></div>
+    <div class="h-3 w-[1px] bg-white/20 mx-0.5"></div>
 
-    <button onclick="goToSlide(1)" title="返回目录" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition">
-      <i class="fa-solid fa-list-ul text-xs"></i>
+    <button onclick="goToSlide(1)" title="返回目录" class="w-5 h-5 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition">
+      <i class="fa-solid fa-list-ul text-[9px]"></i>
     </button>
 
-    <button onclick="toggleFullscreen()" title="全屏演示 (F键)" class="w-8 h-8 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition">
-      <i id="fullscreen-icon" class="fa-solid fa-expand text-xs"></i>
+    <button onclick="toggleFullscreen()" title="全屏演示 (F键)" class="w-5 h-5 rounded-full bg-white/10 hover:bg-white/25 text-white flex items-center justify-center transition">
+      <i id="fullscreen-icon" class="fa-solid fa-expand text-[9px]"></i>
     </button>
 
-    <button onclick="window.print()" title="打印 / 导出 PDF" class="w-8 h-8 rounded-full bg-cosco-red/80 hover:bg-cosco-red text-white flex items-center justify-center transition">
-      <i class="fa-solid fa-print text-xs"></i>
+    <button onclick="window.print()" title="打印 / 导出 PDF" class="w-5 h-5 rounded-full bg-cosco-red/85 hover:bg-cosco-red text-white flex items-center justify-center transition">
+      <i class="fa-solid fa-print text-[9px]"></i>
     </button>
   </div>
 
